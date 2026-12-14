@@ -120,6 +120,7 @@ for d in "$T"/plasma/look-and-feel/*/;         do inst "${d%/}" "$HOME/.local/sh
 for d in "$T"/kvantum/*/;                      do inst "${d%/}" "$HOME/.config/Kvantum"; done
 for f in "$T"/konsole/*;                       do inst "$f" "$HOME/.local/share/konsole"; done
 for d in "$T"/panel-colorizer/*/;              do inst "${d%/}" "$HOME/.config/panel-colorizer/presets"; done
+for d in "$SRC"/plasmoids/*/;                  do inst "${d%/}" "$HOME/.local/share/plasma/plasmoids"; done
 inst "$SRC/bin/glass-islands-sync" "$HOME/.local/bin"; chmod +x "$HOME/.local/bin/glass-islands-sync"
 rm -rf "$HOME/.cache/ksvg-elements" "$HOME"/.cache/plasma_theme_*.kcache 2>/dev/null || true
 
@@ -258,5 +259,6 @@ fi
 echo
 say "Done. Glass Islands ${MODE^} is installed."
 note "Log out and back in once so every app picks up the Kvantum glass style."
+note "New: add the Today widget from Add Widgets → Glass Islands Today"
 [ "$MODE" = auto ] && note "Switch with System Settings → Colors & Themes → Global Theme, or run: glass-islands-sync toggle"
 note "Undo everything with ./uninstall.sh (your backup: $BK)"

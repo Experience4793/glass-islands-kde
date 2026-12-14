@@ -1,0 +1,15 @@
+{
+  "KPlugin": {
+    "Id": "org.glassislands.today",
+    "Name": "Glass Islands Today",
+    "Description": "Weather, calendar, mail and Claude usage in floating glass islands",
+    "Icon": "view-calendar-day",
+    "Category": "Date and Time",
+    "Authors": [{ "Name": "Glass Islands contributors" }],
+    "Website": "https://github.com/Experience4793/glass-islands-kde",
+    "Version": "1.0.0",
+    "License": "GPL-3.0-or-later"
+  },
+  "KPackageStructure": "Plasma/Applet",
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

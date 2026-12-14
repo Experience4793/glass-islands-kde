@@ -53,8 +53,39 @@ Or clone the repository and run `./install.sh` (it asks which one you want).
 - **KWin**: glide and Magic Lamp animations, Better Blur, 12px window corners, animation speed 0.7
 - **Panels**: a Panel Colorizer preset that turns each widget into a floating glass pill
 - **Terminals**: Konsole schemes and profiles, Alacritty colors (added with an `import`, your config stays)
+- **Today widget**: installed, but only added to your desktop when you add it yourself
 - **Wallpaper**: on CachyOS, the `wave` wallpaper for light and a darkened version, generated locally, for dark.
   Elsewhere your wallpaper is left alone; set one in `~/.config/glass-islands/glass-islands.conf`.
+
+### Today widget
+
+`Glass Islands Today` is a desktop widget in the same glass style: weather, calendar, mail and Claude usage.
+Add it from **Add Widgets**, then pick a layout in its settings:
+
+| Layout | Looks like |
+|---|---|
+| Sidebar | One tall island with a greeting, weather, next events, unread mail and Claude usage |
+| Single card | One small island (weather, calendar, mail or Claude). Add the widget several times to stack cards |
+| Bento grid | Tiles with a month view and a 14-day Claude Code chart |
+| Dashboard | In a panel it's a small chip (`−2° · ✉ 3 · 62%`) that opens the full dashboard |
+
+![Today widget, bento layout](docs/img/today-bento.png)
+
+Sources (widget settings → Sources):
+
+- **Weather**: [Open-Meteo](https://open-meteo.com), no account. The city defaults to your time zone's city.
+- **Calendar**: one or more iCal links. For Google Calendar use *Settings → your calendar → Integrate calendar →
+  Secret address in iCal format*. Recurring events, all-day events and time zones are handled.
+- **Mail**: any IMAP server, read-only (messages are never marked as read). The password comes from your keyring,
+  not from the widget config. Save it once (for Gmail, use an [app password](https://myaccount.google.com/apppasswords)):
+  ```bash
+  secret-tool store --label='Glass Islands mail' service glass-islands-today account you@gmail.com
+  ```
+- **Claude**: today's tokens, sessions, the current 5-hour block and a 14-day chart, read from Claude Code's local
+  logs (`~/.claude/projects`). If you're signed in to the Claude Code CLI it also shows your plan's 5-hour and
+  weekly limits; that uses an unofficial endpoint and can be turned off.
+
+Needs `python3` (and `secret-tool` from libsecret for mail). Data is cached in `~/.cache/glass-islands-today`.
 
 ### Auto mode
 

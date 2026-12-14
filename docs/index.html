@@ -92,7 +92,7 @@ footer{padding:50px 0 70px;color:var(--ink-3);font-size:14px;text-align:center}
 
 <nav class="bar"><div class="island">
   <a class="brand" href="#top"><span class="dot"></span>Glass Islands</a>
-  <a href="#light">Light</a><a href="#dark">Dark</a><a href="#auto">Auto</a><a href="#tweak">Tweak</a>
+  <a href="#light">Light</a><a href="#dark">Dark</a><a href="#auto">Auto</a><a href="#today">Widget</a><a href="#tweak">Tweak</a>
   <a href="https://github.com/Experience4793/glass-islands-kde">GitHub</a>
 </div></nav>
 
@@ -177,6 +177,34 @@ footer{padding:50px 0 70px;color:var(--ink-3);font-size:14px;text-align:center}
         <h3>INSTALL</h3>
         <div class="cmd"><button class="copy">Copy</button><code>curl -fsSL https://raw.githubusercontent.com/Experience4793/glass-islands-kde/main/install.sh | bash -s -- --auto</code></div>
         <p class="alt">Or clone the repo and run <code>./install.sh --auto</code></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TODAY WIDGET -->
+  <section class="theme reveal" id="today">
+    <div class="head"><h2>Today widget</h2><p>Weather, calendar, mail and Claude in one glance.</p></div>
+    <div class="grid">
+      <div>
+        <div class="shot" style="background:transparent"><img src="img/today-bento.png" alt="Today widget, bento grid layout" loading="lazy"></div>
+      </div>
+      <div class="panel">
+        <img src="img/today-sidebar.png" alt="Today widget, sidebar layout on the desktop" loading="lazy" style="width:100%;border-radius:12px;margin-bottom:14px">
+        <h3>FOUR LAYOUTS</h3>
+        <ul class="feat">
+          <li><b>Sidebar</b>: one tall island with a greeting</li>
+          <li><b>Cards</b>: one small island per widget, stack them anywhere</li>
+          <li><b>Bento</b>: tiles with a month view and a 14-day Claude chart</li>
+          <li><b>Dashboard</b>: a chip in your panel that opens it all</li>
+        </ul>
+        <h3>SOURCES</h3>
+        <ul class="feat">
+          <li>Weather from Open-Meteo, no account needed</li>
+          <li>Any calendar with an iCal link (Google, Nextcloud, Outlook)</li>
+          <li>Any IMAP mailbox, read-only, password kept in your keyring</li>
+          <li>Claude Code activity from local logs, plus plan limits when available</li>
+        </ul>
+        <p class="alt">Installed with the theme. Right-click the desktop → Add Widgets → <b>Glass Islands Today</b>.</p>
       </div>
     </div>
   </section>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kcfg xmlns="http://www.kde.org/standards/kcfg/1.0">
+  <kcfgfile name=""/>
+  <group name="General">
+    <!-- sidebar (B), cards (A), bento (C), dashboard (D, always used in a panel) -->
+    <entry name="layout" type="String"><default>sidebar</default></entry>
+    <!-- for the cards layout: weather, calendar, mail, claude -->
+    <entry name="card" type="String"><default>weather</default></entry>
+    <entry name="showGreeting" type="Bool"><default>true</default></entry>
+    <entry name="glassOpacity" type="Int"><default>55</default></entry>
+    <entry name="city" type="String"><default></default></entry>
+    <entry name="units" type="String"><default>celsius</default></entry>
+    <entry name="icsUrls" type="String"><default></default></entry>
+    <entry name="calendarLink" type="String"><default>https://calendar.google.com</default></entry>
+    <entry name="imapHost" type="String"><default>imap.gmail.com</default></entry>
+    <entry name="imapPort" type="Int"><default>993</default></entry>
+    <entry name="imapUser" type="String"><default></default></entry>
+    <entry name="imapFolder" type="String"><default>INBOX</default></entry>
+    <entry name="mailLink" type="String"><default>https://mail.google.com</default></entry>
+    <entry name="claudeLimits" type="Bool"><default>true</default></entry>
+  </group>
+</kcfg>
