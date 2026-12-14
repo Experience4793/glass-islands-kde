@@ -504,7 +504,7 @@ def claude_local():
 def claude_limits():
     path = os.path.expanduser("~/.claude/.credentials.json")
     if not os.path.exists(path):
-        return None
+        return {"setup": True}
 
     def fetch():
         with open(path) as f:
@@ -518,7 +518,9 @@ def claude_limits():
         return out
 
     data = cached("claude-limits", hkey(os.path.getmtime(path)), 5 * 60, fetch)
-    return None if not data or "error" in data and len(data) == 1 else data
+    if not data or ("error" in data and "five_hour" not in data):
+        return {"error": (data or {}).get("error", "no data")}
+    return data
 
 
 def claude(req):

@@ -7,7 +7,10 @@ Part {
     property bool header: true
     property string style: "meters"
     readonly property var c: root.d.claude || ({})
-    readonly property var lim: c.limits || null
+    readonly property var lim: c.limits && c.limits.five_hour ? c.limits : null
+    readonly property string limNote: !c.limits ? ""
+        : c.limits.setup ? i18n("Plan limits: run “claude” in a terminal and sign in")
+        : c.limits.error ? i18n("Plan limits unavailable: %1", c.limits.error) : ""
     readonly property var five: lim && lim.five_hour ? lim.five_hour : null
     readonly property var week: lim && lim.seven_day ? lim.seven_day : null
     readonly property var block: c.block || null
@@ -45,6 +48,7 @@ Part {
                       : i18np("Today · %2 tokens · %1 session", "Today · %2 tokens · %1 sessions", p.today.sessions || 0, glass.tokens(p.today.tokens))
             }
             Meter { visible: !!p.week; value: p.week ? p.week.pct / 100 : 0 }
+            Txt { visible: p.limNote !== ""; text: p.limNote; dim: true; font.pixelSize: 11; Layout.fillWidth: true; wrapMode: Text.WordWrap; maximumLineCount: 2 }
         }
     }
 
@@ -66,6 +70,7 @@ Part {
         }
         Meter { visible: !!p.week; value: p.week ? p.week.pct / 100 : 0 }
         Spark { visible: !p.week; values: p.c.daily || []; Layout.preferredHeight: 26; Layout.topMargin: 2 }
+        Txt { visible: p.limNote !== ""; text: p.limNote; dim: true; font.pixelSize: 11; Layout.fillWidth: true; wrapMode: Text.WordWrap; maximumLineCount: 2; Layout.topMargin: 2 }
     }
 
     // spark
