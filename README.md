@@ -67,6 +67,7 @@ Add it from **Add Widgets**, then pick a layout in its settings:
 | Sidebar | One tall island with a greeting, weather, next events, unread mail and Claude usage |
 | Single card | One small island (weather, calendar, mail or Claude). Add the widget several times to stack cards |
 | Bento grid | Tiles with a month view and a 14-day Claude Code chart |
+| Mail sorter | Your unread mail split into *Read these*, Receipts, Updates, Promos and Spam, then only the mails worth reading |
 | Dashboard | In a panel it's a small chip (`−2° · ✉ 3 · 62%`) that opens the full dashboard |
 
 ![Today widget, bento layout](docs/img/today-bento.png)
@@ -82,6 +83,10 @@ Sources (widget settings → Sources):
   ```bash
   secret-tool store --label='Glass Islands mail' service glass-islands-today account you@gmail.com
   ```
+- **Mail sorting**: simple local rules spot receipts, newsletters and automatic notices; spam is the server's
+  junk folder. With *Let Claude pick what's worth reading* on (the default), each unread mail's sender and subject,
+  never the body, go once to Claude Haiku through your Claude Code login (`claude` in a terminal to sign in),
+  which sorts it and says in a few words why it's worth reading. The mailbox itself is never changed.
 - **Claude**: today's tokens, sessions, the current 5-hour block and a 14-day chart, read from Claude Code's local
   logs (`~/.claude/projects`). If you're signed in to the Claude Code CLI it also shows your plan's 5-hour and
   weekly limits; that uses an unofficial endpoint and can be turned off.

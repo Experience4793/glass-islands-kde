@@ -21,8 +21,14 @@ Part {
         text: p.m.setup ? i18n("Add your mail account in the widget settings")
               : p.m.error ? p.m.error : i18n("Loading…")
     }
+    SplitBar { visible: !!p.m.counts; counts: p.m.counts || ({}); thickness: 6 }
+    Txt {
+        visible: !!p.m.counts
+        dim: true; font.pixelSize: 11; Layout.fillWidth: true
+        text: { const c = p.m.counts || {}; return glass.cats.filter(k => (c[k] || 0) > 0).map(k => glass.catName[k] + " " + c[k]).join("  ·  "); }
+    }
     Repeater {
-        model: (p.m.items || []).slice(0, p.max)
+        model: (p.m.counts ? (p.m.read || []) : (p.m.items || [])).slice(0, p.max)
         ColumnLayout {
             Layout.fillWidth: true
             spacing: 1

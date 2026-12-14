@@ -20,6 +20,10 @@ Item {
     readonly property color shadow: dark ? Qt.rgba(0, 0, 0, 0.38) : Qt.rgba(30/255, 50/255, 80/255, 0.18)
     readonly property var eventColors: [blue, cyan, "#9FB8FF", "#F0A35B", "#E58FB5"]
     readonly property string font: Kirigami.Theme.defaultFont.family
+    // mail categories, in display order
+    readonly property var cats: ["read", "receipt", "update", "promo", "spam"]
+    readonly property var catColor: ({ read: cyan, receipt: "#F0A35B", update: blue2, promo: "#B48CF2", spam: "#E5707E" })
+    readonly property var catName: ({ read: i18n("Read these"), receipt: i18n("Receipts"), update: i18n("Updates"), promo: i18n("Promos"), spam: i18n("Spam") })
 
     function deg(n) { return n === undefined ? "—" : (n < 0 ? "\u2212" + (-n) : "" + n) + "°"; }
     function tokens(n) {
@@ -36,6 +40,12 @@ Item {
         return (m >= 60 ? Math.floor(m / 60) + "h " : "") + (m % 60) + "m";
     }
     function time(iso) { return Qt.formatTime(new Date(iso), Qt.locale().timeFormat(Locale.ShortFormat)); }
+    function when(iso, now) {
+        const d = new Date(iso);
+        if (d.toDateString() === now.toDateString()) return time(iso);
+        if ((now - d) < 6 * 86400000) return Qt.formatDate(d, "ddd");
+        return Qt.formatDate(d, "d MMM");
+    }
     function dayLabel(iso, now) {
         const d = new Date(iso.length === 10 ? iso + "T00:00:00" : iso);
         const a = new Date(now.getFullYear(), now.getMonth(), now.getDate());

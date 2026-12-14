@@ -16,6 +16,7 @@
     <entry name="imapPort" type="Int"><default>993</default></entry>
     <entry name="imapUser" type="String"><default></default></entry>
     <entry name="imapFolder" type="String"><default>INBOX</default></entry>
+    <entry name="mailClaude" type="Bool"><default>true</default></entry>
     <entry name="mailLink" type="String"><default>https://mail.google.com</default></entry>
     <entry name="claudeLimits" type="Bool"><default>true</default></entry>
   </group>

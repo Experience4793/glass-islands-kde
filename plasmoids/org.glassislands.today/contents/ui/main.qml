@@ -23,9 +23,9 @@ PlasmoidItem {
 
     function refresh() {
         const req = {
-            sections: layoutName === "cards" ? [cfg.card] : ["weather", "calendar", "mail", "claude"],
+            sections: layoutName === "cards" ? [cfg.card] : layoutName === "mail" ? ["mail"] : ["weather", "calendar", "mail", "claude"],
             city: cfg.city, units: cfg.units, ics: cfg.icsUrls,
-            imapHost: cfg.imapHost, imapPort: cfg.imapPort, imapUser: cfg.imapUser, imapFolder: cfg.imapFolder,
+            imapHost: cfg.imapHost, imapPort: cfg.imapPort, imapUser: cfg.imapUser, imapFolder: cfg.imapFolder, mailClaude: cfg.mailClaude,
             claudeLimits: cfg.claudeLimits,
         };
         // JSON goes in through a pipe (printf is a shell builtin), so nothing ends up in `ps`.
@@ -63,7 +63,7 @@ PlasmoidItem {
             // islands keep their natural height; extra applet space stays clear
             anchors { left: parent.left; right: parent.right; top: parent.top; margins: root.inPanel ? 4 : 0 }
             height: root.inPanel ? parent.height - 8 : (item ? item.implicitHeight : 0)
-            source: ({ sidebar: "SidebarLayout.qml", cards: "CardLayout.qml", bento: "BentoLayout.qml", dashboard: "DashboardLayout.qml" })[root.layoutName] || "SidebarLayout.qml"
+            source: ({ sidebar: "SidebarLayout.qml", cards: "CardLayout.qml", bento: "BentoLayout.qml", mail: "MailLayout.qml", dashboard: "DashboardLayout.qml" })[root.layoutName] || "SidebarLayout.qml"
         }
     }
 }

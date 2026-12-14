@@ -19,6 +19,7 @@ KCM.SimpleKCM {
                 { text: i18n("One tall island (Today sidebar)"), value: "sidebar" },
                 { text: i18n("Single card (add the widget again for each card)"), value: "cards" },
                 { text: i18n("Bento grid"), value: "bento" },
+                { text: i18n("Mail sorter"), value: "mail" },
                 { text: i18n("Dashboard"), value: "dashboard" }
             ]
             Component.onCompleted: currentIndex = indexOfValue(cfg_layout)
