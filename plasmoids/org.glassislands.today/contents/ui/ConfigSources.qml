@@ -46,7 +46,7 @@ KCM.SimpleKCM {
         QQC2.TextField { id: host; Kirigami.FormData.label: i18n("Server:") }
         QQC2.SpinBox { id: port; Kirigami.FormData.label: i18n("Port:"); from: 1; to: 65535 }
         QQC2.TextField { id: user; Kirigami.FormData.label: i18n("Account:"); placeholderText: "you@gmail.com" }
-        QQC2.TextField { id: folder; Kirigami.FormData.label: i18n("Folder:") }
+        QQC2.TextField { id: folder; Kirigami.FormData.label: i18n("Folders:"); placeholderText: "INBOX, Work" }
         QQC2.TextField { id: mailLink; Kirigami.FormData.label: i18n("Open on click:") }
         QQC2.Label {
             text: i18n("The password is read from your keyring, never from this config. Save it once in a terminal (for Gmail use an app password):")

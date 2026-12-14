@@ -136,6 +136,13 @@ def unfold(text):
     return re.sub(r"\r?\n[ \t]", "", text).splitlines()
 
 
+def ical_text(v):
+    """Unescape an iCal TEXT value; line breaks become ", "."""
+    v = re.sub(r"\\[nN]", ", ", v)
+    v = re.sub(r"\\([,;\\])", r"\1", v)
+    return re.sub(r"(,\s*)+", ", ", v).strip(" ,")
+
+
 def parse_prop(line):
     head, _, value = line.partition(":")
     parts = head.split(";")
@@ -245,9 +252,9 @@ def ics_events(text, start_day, end_day, color):
         ev = {"exdates": set()}
         for name, params, value in props:
             if name == "SUMMARY":
-                ev["title"] = value.replace("\\,", ",").replace("\\;", ";").replace("\\n", " ").strip()
+                ev["title"] = ical_text(value)
             elif name == "LOCATION":
-                ev["where"] = value.replace("\\,", ",").strip()
+                ev["where"] = ical_text(value)
             elif name in ("DTSTART", "DTEND"):
                 ev[name] = parse_dt(value, params)
             elif name == "DURATION":
@@ -366,7 +373,7 @@ def mail(req):
     if not host or not user:
         return {"setup": True}
     port = int(req.get("imapPort") or 993)
-    folder = req.get("imapFolder") or "INBOX"
+    folders = [x.strip() for x in (req.get("imapFolder") or "INBOX").split(",") if x.strip()] or ["INBOX"]
 
     def fetch():
         try:
@@ -379,28 +386,35 @@ def mail(req):
         m = imaplib.IMAP4_SSL(host, port, timeout=15)
         try:
             m.login(user, pw)
-            m.select('"%s"' % folder, readonly=True)
-            _, ids = m.search(None, "UNSEEN")
-            ids = ids[0].split()
-            items = []
-            for i in reversed(ids[-6:]):
-                _, msg = m.fetch(i, "(BODY.PEEK[HEADER.FIELDS (FROM SUBJECT DATE)])")
-                hdr = email.message_from_bytes(msg[0][1])
-                name, addr = email.utils.parseaddr(decode(hdr.get("From")))
-                when = ""
-                try:
-                    when = email.utils.parsedate_to_datetime(hdr.get("Date")).astimezone(LOCAL_TZ).isoformat()
-                except Exception:
-                    pass
-                items.append({"from": name or addr, "subject": decode(hdr.get("Subject")) or "(no subject)", "date": when})
-            return {"unread": len(ids), "items": items}
+            unread, items = 0, []
+            for name in folders:
+                quoted = '"%s"' % name.replace("\\", "\\\\").replace('"', '\\"')
+                status, _ = m.select(quoted, readonly=True)
+                if status != "OK":
+                    raise RuntimeError("Folder not found: " + name)
+                _, ids = m.search(None, "UNSEEN")
+                ids = ids[0].split()
+                unread += len(ids)
+                for i in reversed(ids[-6:]):
+                    _, msg = m.fetch(i, "(BODY.PEEK[HEADER.FIELDS (FROM SUBJECT DATE)])")
+                    hdr = email.message_from_bytes(msg[0][1])
+                    name_, addr = email.utils.parseaddr(decode(hdr.get("From")))
+                    when = ""
+                    try:
+                        when = email.utils.parsedate_to_datetime(hdr.get("Date")).astimezone(LOCAL_TZ).isoformat()
+                    except Exception:
+                        pass
+                    items.append({"from": name_ or addr, "subject": decode(hdr.get("Subject")) or "(no subject)",
+                                  "date": when, "folder": name})
+            items.sort(key=lambda x: x["date"], reverse=True)
+            return {"unread": unread, "items": items[:6]}
         finally:
             try:
                 m.logout()
             except Exception:
                 pass
 
-    return cached("mail", hkey(host, port, user, folder), 2 * 60, fetch)
+    return cached("mail", hkey(host, port, user, folders), 2 * 60, fetch)
 
 
 # --------------------------------------------------------------- claude ----

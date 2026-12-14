@@ -76,7 +76,8 @@ Sources (widget settings → Sources):
 - **Weather**: [Open-Meteo](https://open-meteo.com), no account. The city defaults to your time zone's city.
 - **Calendar**: one or more iCal links. For Google Calendar use *Settings → your calendar → Integrate calendar →
   Secret address in iCal format*. Recurring events, all-day events and time zones are handled.
-- **Mail**: any IMAP server, read-only (messages are never marked as read). The password comes from your keyring,
+- **Mail**: any IMAP server, read-only (messages are never marked as read). Watch several folders or
+  Gmail labels by listing them with commas, e.g. `INBOX, Work`. The password comes from your keyring,
   not from the widget config. Save it once (for Gmail, use an [app password](https://myaccount.google.com/apppasswords)):
   ```bash
   secret-tool store --label='Glass Islands mail' service glass-islands-today account you@gmail.com
