@@ -1,0 +1,19 @@
+{
+ "KPackageStructure": "Plasma/LookAndFeel",
+ "KPlugin": {
+  "Authors": [
+   {
+    "Name": "Glass Islands contributors"
+   }
+  ],
+  "Category": "",
+  "Description": "Glass Islands Dark: translucent, blurred, rounded KDE Plasma theme.",
+  "Id": "glass.islands.dark",
+  "License": "GPL-3.0-or-later",
+  "Name": "Glass Islands Dark",
+  "Version": "1.0",
+  "Website": ""
+ },
+ "X-Plasma-APIVersion": "2",
+ "X-Plasma-MainScript": "defaults"
+}

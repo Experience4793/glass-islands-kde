@@ -1,0 +1,27 @@
+[colors]
+draw_bold_text_with_bright_colors = false
+
+[colors.primary]
+background = "0x161D29"
+foreground = "0xD8DEE9"
+
+[colors.normal]
+black = "0x2E3440"
+red = "0xD06A75"
+green = "0x8DBE7A"
+yellow = "0xE3C07A"
+blue = "0x5A93E3"
+magenta = "0xB48EAD"
+cyan = "0x5FB8C9"
+white = "0xD8DEE9"
+
+[colors.bright]
+black = "0x4C566A"
+red = "0xE07D88"
+green = "0xA3D08F"
+yellow = "0xEBCB8B"
+blue = "0x7AA8EC"
+magenta = "0xC6A2C0"
+cyan = "0x7CCAD8"
+white = "0xECEFF4"
+

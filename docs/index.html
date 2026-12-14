@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass Islands — a translucent theme for KDE Plasma 6</title>
+<meta name="description" content="Glass Islands: frosted-glass windows, floating island panels and smooth animations for KDE Plasma 6. Light, dark, or both switching automatically.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect x='3' y='9' width='26' height='14' rx='7' fill='%233C7DD9' fill-opacity='.75'/><rect x='3.5' y='9.5' width='25' height='13' rx='6.5' fill='none' stroke='white' stroke-opacity='.6'/></svg>">
+<style>
+:root{
+  --blue:#3C7DD9; --blue-2:#5A93E3; --teal:#2BB3A6; --cyan:#4FD1C5;
+  --ink:#E9EEF6; --ink-2:#AEB9CA; --ink-3:#7E8BA0;
+  --glass:rgba(20,30,48,.46); --glass-2:rgba(255,255,255,.06); --rim:rgba(255,255,255,.16);
+  --r:18px; --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font:16px/1.65 "Inter","Noto Sans",system-ui,sans-serif;background:#05080d;min-height:100vh;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:-40px;z-index:-2;background:url(img/dark.jpg) center/cover no-repeat;filter:blur(28px) saturate(1.1);opacity:.55}
+body::after{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(1200px 700px at 80% -10%,rgba(60,125,217,.22),transparent 60%),linear-gradient(180deg,rgba(5,8,13,.35),rgba(5,8,13,.9))}
+a{color:var(--cyan);text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* top bar = a floating island, like the theme's panel */
+.bar{position:sticky;top:14px;z-index:10;display:flex;justify-content:center;margin-top:14px}
+.island{display:flex;gap:6px;align-items:center;padding:6px;border-radius:999px;background:var(--glass);border:1px solid var(--rim);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 8px 30px rgba(0,0,0,.35)}
+.island a{color:var(--ink-2);padding:7px 16px;border-radius:999px;font-size:14px;transition:background .25s var(--ease),color .25s}
+.island a:hover{background:var(--glass-2);color:var(--ink);text-decoration:none}
+.island .brand{color:var(--ink);font-weight:600;display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--blue))}
+
+/* hero */
+.hero{padding:72px 0 40px;text-align:center}
+.hero h1{font-size:clamp(40px,7vw,76px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em;font-weight:700}
+.hero h1 span{background:linear-gradient(100deg,var(--cyan),var(--blue-2) 60%,#9fb8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{max-width:640px;margin:0 auto 28px;color:var(--ink-2);font-size:18px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:34px}
+.chip{font-size:13px;padding:5px 12px;border-radius:999px;background:var(--glass-2);border:1px solid var(--rim);color:var(--ink-2)}
+.shot{border-radius:var(--r);overflow:hidden;border:1px solid var(--rim);box-shadow:0 30px 80px rgba(0,0,0,.55);background:#000}
+.shot img{display:block;width:100%;height:auto}
+.hero .shot{max-width:980px;margin:0 auto}
+
+/* pick */
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:56px 0 24px}
+.pcard{display:block;padding:18px 18px 16px;border-radius:var(--r);background:var(--glass);border:1px solid var(--rim);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--ink);transition:transform .35s var(--ease),border-color .35s}
+.pcard:hover{transform:translateY(-4px);border-color:rgba(79,209,197,.5);text-decoration:none}
+.pcard img{width:100%;border-radius:12px;display:block;margin-bottom:12px;aspect-ratio:16/7;object-fit:cover}
+.pcard b{font-size:17px}.pcard small{display:block;color:var(--ink-3);font-size:13px;margin-top:2px}
+.tag{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(79,209,197,.15);color:var(--cyan);margin-left:6px;vertical-align:2px}
+
+/* theme sections */
+section.theme{margin:90px 0;scroll-margin-top:90px}
+.head{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.head h2{font-size:34px;margin:0;letter-spacing:-.01em}
+.head p{margin:0;color:var(--ink-2)}
+.grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:18px;align-items:start}
+.panel{padding:22px;border-radius:var(--r);background:var(--glass);border:1px solid var(--rim);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+.panel h3{margin:0 0 10px;font-size:15px;color:var(--ink-2);font-weight:600;letter-spacing:.02em}
+ul.feat{margin:0 0 18px;padding:0;list-style:none}
+ul.feat li{padding:6px 0 6px 22px;position:relative;color:var(--ink);font-size:15px;border-bottom:1px solid rgba(255,255,255,.05)}
+ul.feat li::before{content:"";position:absolute;left:2px;top:14px;width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,var(--cyan),var(--blue))}
+.details{display:grid;gap:10px;margin-top:12px}
+.details img{width:100%;border-radius:12px;border:1px solid var(--rim);display:block}
+.cmd{position:relative;margin:6px 0 0;background:rgba(0,0,0,.45);border:1px solid var(--rim);border-radius:12px;padding:14px 92px 14px 14px;font:13px/1.5 "JetBrains Mono","Noto Sans Mono",ui-monospace,monospace;color:#d8e6ff;white-space:pre-wrap;word-break:break-all}
+.copy{position:absolute;right:8px;top:8px;border:1px solid var(--rim);background:var(--glass-2);color:var(--ink);border-radius:9px;padding:6px 12px;font:13px system-ui;cursor:pointer;transition:background .2s,border-color .2s}
+.copy:hover{background:rgba(79,209,197,.15);border-color:rgba(79,209,197,.5)}
+.copy.ok{background:rgba(79,209,197,.25);border-color:var(--cyan)}
+.alt{font-size:13px;color:var(--ink-3);margin-top:10px}
+
+/* light section gets a light glass card */
+#light .panel.lite{background:rgba(235,242,250,.78);color:#1d2836;border-color:rgba(255,255,255,.7)}
+#light .panel.lite h3{color:#4a5a70}
+#light .panel.lite ul.feat li{color:#1d2836;border-bottom-color:rgba(0,0,0,.06)}
+#light .panel.lite .alt{color:#5b6a80}
+
+/* info */
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td,th{text-align:left;padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.07);vertical-align:top}
+th{color:var(--ink-2);font-weight:600}
+code{font:13px "Noto Sans Mono",ui-monospace,monospace;background:rgba(255,255,255,.07);padding:1px 6px;border-radius:6px}
+footer{padding:50px 0 70px;color:var(--ink-3);font-size:14px;text-align:center}
+
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media (max-width:860px){.pick,.cols{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.island a:not(.brand){padding:7px 10px}}
+</style>
+</head>
+<body>
+
+<nav class="bar"><div class="island">
+  <a class="brand" href="#top"><span class="dot"></span>Glass Islands</a>
+  <a href="#light">Light</a><a href="#dark">Dark</a><a href="#auto">Auto</a><a href="#tweak">Tweak</a>
+  <a href="https://github.com/Experience4793/glass-islands-kde">GitHub</a>
+</div></nav>
+
+<main class="wrap" id="top">
+  <header class="hero reveal">
+    <h1><span>Glass Islands</span><br>for KDE Plasma 6</h1>
+    <p>Frosted-glass windows and menus, panels that float as rounded islands, and smooth animations. Choose light, dark, or both switching with your system.</p>
+    <div class="chips"><span class="chip">Plasma 6</span><span class="chip">Wayland</span><span class="chip">Kvantum</span><span class="chip">Better Blur</span><span class="chip">Klassy</span><span class="chip">Panel Colorizer</span><span class="chip">Tela Circle icons</span></div>
+    <div class="shot"><img src="img/auto.webp" alt="The desktop crossfading between Glass Islands Light and Dark" width="960" height="402"></div>
+  </header>
+
+  <div class="pick reveal">
+    <a class="pcard" href="#light"><img src="img/light.jpg" alt="Glass Islands Light desktop"><b>Light</b><small>Bright frosted glass on a pale wave</small></a>
+    <a class="pcard" href="#dark"><img src="img/dark.jpg" alt="Glass Islands Dark desktop"><b>Dark</b><small>Smoky glass on a deep wave</small></a>
+    <a class="pcard" href="#auto"><img src="img/auto.webp" alt="Light and dark switching"><b>Auto <span class="tag">recommended</span></b><small>Both, switching with light/dark mode</small></a>
+  </div>
+
+  <!-- LIGHT -->
+  <section class="theme reveal" id="light">
+    <div class="head"><h2>Glass Islands Light</h2><p>Bright, airy, readable.</p></div>
+    <div class="grid">
+      <div>
+        <div class="shot"><img src="img/light.jpg" alt="Glass Islands Light, full desktop" loading="lazy"></div>
+        <div class="details"><img src="img/light-dock.png" alt="Light dock close-up" loading="lazy"><img src="img/light-bar.png" alt="Light top bar close-up" loading="lazy"></div>
+      </div>
+      <div class="panel lite">
+        <h3>WHAT YOU GET</h3>
+        <ul class="feat">
+          <li>Light frosted windows and menus with real blur</li>
+          <li>Smoky blue-grey island pills with white text</li>
+          <li>Blue accent, cyan-green selection</li>
+          <li>Tela Circle Blue icons</li>
+          <li>12px rounded windows, rounded menus</li>
+          <li>Light translucent Konsole and Alacritty</li>
+        </ul>
+        <h3>INSTALL</h3>
+        <div class="cmd"><button class="copy">Copy</button><code>curl -fsSL https://raw.githubusercontent.com/Experience4793/glass-islands-kde/main/install.sh | bash -s -- --light</code></div>
+        <p class="alt">Or clone the repo and run <code>./install.sh --light</code></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DARK -->
+  <section class="theme reveal" id="dark">
+    <div class="head"><h2>Glass Islands Dark</h2><p>Deep, calm, easy on the eyes.</p></div>
+    <div class="grid">
+      <div>
+        <div class="shot"><img src="img/dark.jpg" alt="Glass Islands Dark, full desktop" loading="lazy"></div>
+        <div class="details"><img src="img/dark-dock.png" alt="Dark dock close-up" loading="lazy"><img src="img/dark-bar.png" alt="Dark top bar close-up" loading="lazy"></div>
+      </div>
+      <div class="panel">
+        <h3>WHAT YOU GET</h3>
+        <ul class="feat">
+          <li>Dark smoky glass windows and menus</li>
+          <li>Deep translucent island pills, white text</li>
+          <li>Blue accent, cyan-green selection</li>
+          <li>Tela Circle Blue Dark icons</li>
+          <li>A darkened wave wallpaper (generated on install)</li>
+          <li>Dark translucent Konsole and Alacritty</li>
+        </ul>
+        <h3>INSTALL</h3>
+        <div class="cmd"><button class="copy">Copy</button><code>curl -fsSL https://raw.githubusercontent.com/Experience4793/glass-islands-kde/main/install.sh | bash -s -- --dark</code></div>
+        <p class="alt">Or clone the repo and run <code>./install.sh --dark</code></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTO -->
+  <section class="theme reveal" id="auto">
+    <div class="head"><h2>Auto: light and dark</h2><p>Both themes, switching on their own.</p></div>
+    <div class="grid">
+      <div class="shot"><img src="img/auto.webp" alt="Light and dark switching" loading="lazy"></div>
+      <div class="panel">
+        <h3>HOW IT SWITCHES</h3>
+        <ul class="feat">
+          <li>Registered as Plasma's light and dark global themes</li>
+          <li>A small user service follows the system light/dark setting</li>
+          <li>Kvantum, panels, wallpaper, lock screen and terminals switch with it</li>
+          <li>Works with Plasma's day/night schedule</li>
+          <li>Toggle by hand: <code>glass-islands-sync toggle</code></li>
+        </ul>
+        <h3>INSTALL</h3>
+        <div class="cmd"><button class="copy">Copy</button><code>curl -fsSL https://raw.githubusercontent.com/Experience4793/glass-islands-kde/main/install.sh | bash -s -- --auto</code></div>
+        <p class="alt">Or clone the repo and run <code>./install.sh --auto</code></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="theme reveal" id="tweak">
+    <div class="head"><h2>Make it yours</h2><p>Everything stays adjustable.</p></div>
+    <div class="cols">
+      <div class="panel">
+        <h3>TRANSPARENCY SLIDERS</h3>
+        <table>
+          <tr><td>Apps and menus</td><td>Kvantum Manager → Configure Active Theme</td></tr>
+          <tr><td>Titlebars</td><td>Window Decorations → Klassy</td></tr>
+          <tr><td>Blur strength</td><td>Desktop Effects → Better Blur</td></tr>
+          <tr><td>Panel pills</td><td>Panel Colorizer settings</td></tr>
+          <tr><td>Konsole</td><td>Profile → color scheme</td></tr>
+        </table>
+      </div>
+      <div class="panel">
+        <h3>REQUIREMENTS</h3>
+        <ul class="feat">
+          <li>KDE Plasma 6 (tested on 6.8, Wayland)</li>
+          <li>Arch-based distro for automatic package install (CachyOS, Arch, EndeavourOS)</li>
+          <li><code>paru</code> or <code>yay</code> for AUR packages</li>
+          <li>Other distros: install the packages yourself, then <code>./install.sh --no-deps</code></li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>OPTIONS AND UNDO</h3>
+        <ul class="feat">
+          <li><code>--no-panels</code>: leave your panels alone</li>
+          <li><code>--fastfetch</code>: matching fastfetch config</li>
+          <li><code>--no-deps</code>: skip package install</li>
+          <li>Settings are backed up first; <code>./uninstall.sh</code> restores them</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap">
+  Glass Islands is a modified version of <b>Waypoint</b> for KDE Plasma by The Linux Workbench (GPL-3.0 / LGPL-2.0+), and builds on KDE Breeze, Kvantum, Klassy, KWin Better Blur, Panel Colorizer and the Tela Circle icons.<br>
+  Wallpapers shown are from the CachyOS wallpaper collection and aren't included in the repository. · <a href="https://github.com/Experience4793/glass-islands-kde">Source on GitHub</a>
+</footer>
+
+<script>
+document.querySelectorAll('.copy').forEach(b=>b.addEventListener('click',async()=>{
+  const t=b.parentElement.querySelector('code').textContent;
+  try{await navigator.clipboard.writeText(t);b.textContent='Copied';b.classList.add('ok')}catch(e){b.textContent='Select + copy'}
+  setTimeout(()=>{b.textContent='Copy';b.classList.remove('ok')},1600);
+}));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>

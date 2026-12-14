@@ -1,0 +1,22 @@
+{
+ "KPlugin": {
+  "Authors": [
+   {
+    "Name": "Glass Islands contributors"
+   },
+   {
+    "Name": "The Linux Workbench (Waypoint)"
+   }
+  ],
+  "Category": "",
+  "Description": "Glass Islands Dark: Waypoint Dark Plasma Style with a blue accent and a soft underline task indicator",
+  "EnabledByDefault": true,
+  "Id": "glass-islands-dark",
+  "License": "LGPL-2.0-or-later",
+  "Name": "Glass Islands Dark",
+  "Version": "0.1.2",
+  "Website": ""
+ },
+ "X-Plasma-API-Minimum-Version": "6.0",
+ "KPackageStructure": "Plasma/Theme"
+}

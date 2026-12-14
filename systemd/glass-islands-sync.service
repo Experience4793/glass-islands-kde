@@ -1,0 +1,12 @@
+[Unit]
+Description=Glass Islands: follow Plasma light/dark mode
+PartOf=graphical-session.target
+After=plasma-plasmashell.service xdg-desktop-portal.service
+
+[Service]
+ExecStart=%h/.local/bin/glass-islands-sync watch
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=graphical-session.target

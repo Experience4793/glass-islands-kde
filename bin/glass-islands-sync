@@ -1,0 +1,118 @@
+#!/usr/bin/env bash
+# glass-islands-sync — applies the parts of Glass Islands that a Plasma global theme can't:
+# Kvantum theme, Panel Colorizer preset, wallpaper + lock screen, Konsole, Alacritty, GTK.
+#
+#   glass-islands-sync light|dark   apply one variant now
+#   glass-islands-sync toggle       switch the global theme light <-> dark (Auto install)
+#   glass-islands-sync watch        follow the system light/dark preference (run by the systemd service)
+#
+# Settings live in ~/.config/glass-islands/glass-islands.conf (written by install.sh). Edit freely.
+
+set -u
+CONF="${XDG_CONFIG_HOME:-$HOME/.config}/glass-islands/glass-islands.conf"
+
+# defaults (overridden by the conf file)
+LIGHT_LNF=glass.islands.light;           DARK_LNF=glass.islands.dark
+LIGHT_KVANTUM=GlassIslandsLight;         DARK_KVANTUM=GlassIslandsDark
+LIGHT_PRESET="Glass Islands Light";      DARK_PRESET="Glass Islands Dark"
+LIGHT_KONSOLE=GlassLight.profile;        DARK_KONSOLE=GlassDark.profile
+LIGHT_WALLPAPER="";                      DARK_WALLPAPER=""
+APPLY_PANELS=1
+# shellcheck source=/dev/null
+[ -f "$CONF" ] && . "$CONF"
+
+PRESET_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/panel-colorizer/presets"
+ALACRITTY_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/alacritty"
+STATE="${XDG_RUNTIME_DIR:-/tmp}/glass-islands-sync.mode"
+QDBUS=$(command -v qdbus6 || command -v qdbus || true)
+
+log(){ echo "glass-islands-sync: $*"; }
+
+current_mode() {
+  local v
+  v=$(gdbus call --session --dest org.freedesktop.portal.Desktop \
+        --object-path /org/freedesktop/portal/desktop \
+        --method org.freedesktop.portal.Settings.ReadOne org.freedesktop.appearance color-scheme 2>/dev/null \
+      | grep -oE 'uint32 [0-9]' | awk '{print $2}')
+  case "$v" in
+    1) echo dark ;;
+    2) echo light ;;
+    *) kreadconfig6 --file kdeglobals --group General --key ColorScheme | grep -qi dark && echo dark || echo light ;;
+  esac
+}
+
+apply_colorizer() {
+  [ "$APPLY_PANELS" = 1 ] && [ -n "$QDBUS" ] || return 0
+  local preset="$PRESET_DIR/$1" js
+  [ -f "$preset/settings.json" ] || { log "missing Panel Colorizer preset: $preset"; return 0; }
+  js=$(python3 -I - "$preset" <<'EOF'
+import json, sys
+p = sys.argv[1]
+g = json.dumps(json.load(open(p + "/settings.json"))["globalSettings"])
+print("var G=%s;panels().forEach(function(p){var ws=p.widgets('luisbocanegra.panel.colorizer');"
+      "if(!ws.length)return;var c=ws[0];c.currentConfigGroup=['General'];"
+      "c.writeConfig('globalSettings',G);c.writeConfig('lastPreset',%s);});" % (json.dumps(g), json.dumps(p)))
+EOF
+)
+  "$QDBUS" org.kde.plasmashell /PlasmaShell org.kde.PlasmaShell.evaluateScript "$js" >/dev/null 2>&1 \
+    || log "plasmashell not reachable; panels not updated"
+}
+
+apply_wallpaper() {
+  local wp="$1"
+  [ -n "$wp" ] && [ -f "$wp" ] || return 0
+  plasma-apply-wallpaperimage "$wp" >/dev/null 2>&1
+  local k="kwriteconfig6 --file kscreenlockerrc --group Greeter --group Wallpaper --group org.kde.image --group General"
+  $k --key Image "file://$wp"; $k --key PreviewImage "file://$wp"
+}
+
+apply_konsole() {
+  local profile="$1" svc s
+  [ -f "$HOME/.local/share/konsole/$profile" ] || return 0
+  kwriteconfig6 --file konsolerc --group "Desktop Entry" --key DefaultProfile "$profile"
+  [ -n "$QDBUS" ] || return 0
+  for svc in $("$QDBUS" 2>/dev/null | grep -oE 'org\.kde\.konsole-[0-9]+'); do
+    for s in $("$QDBUS" "$svc" 2>/dev/null | grep -E '^/Sessions/[0-9]+$'); do
+      "$QDBUS" "$svc" "$s" org.kde.konsole.Session.setProfile "${profile%.profile}" >/dev/null 2>&1
+    done
+  done
+}
+
+apply_mode() {
+  local m="$1" kv preset wp kon
+  if [ "$m" = dark ]; then kv=$DARK_KVANTUM preset=$DARK_PRESET wp=$DARK_WALLPAPER kon=$DARK_KONSOLE
+  else                     kv=$LIGHT_KVANTUM preset=$LIGHT_PRESET wp=$LIGHT_WALLPAPER kon=$LIGHT_KONSOLE; fi
+  log "applying $m"
+  mkdir -p "$HOME/.config/Kvantum"
+  printf '[General]\ntheme=%s\n' "$kv" > "$HOME/.config/Kvantum/kvantum.kvconfig"
+  apply_colorizer "$preset"
+  apply_wallpaper "$wp"
+  apply_konsole "$kon"
+  [ -f "$ALACRITTY_DIR/glass-islands-$m.toml" ] && cp "$ALACRITTY_DIR/glass-islands-$m.toml" "$ALACRITTY_DIR/glass-islands-active.toml"
+  gsettings set org.gnome.desktop.interface color-scheme "prefer-$m" 2>/dev/null
+  echo "$m" > "$STATE"
+}
+
+sync_now() {
+  local m; m=$(current_mode)
+  [ "$(cat "$STATE" 2>/dev/null)" = "$m" ] && [ "${1:-}" != force ] && return
+  apply_mode "$m"
+}
+
+case "${1:-}" in
+  light|dark) apply_mode "$1" ;;
+  toggle)
+    if [ "$(current_mode)" = dark ]; then plasma-apply-lookandfeel -a "$LIGHT_LNF"
+    else plasma-apply-lookandfeel -a "$DARK_LNF"; fi ;;
+  watch)
+    sleep 3
+    sync_now force
+    gdbus monitor --session --dest org.freedesktop.portal.Desktop \
+                  --object-path /org/freedesktop/portal/desktop 2>/dev/null |
+    while read -r line; do
+      case "$line" in
+        *SettingChanged*org.freedesktop.appearance*color-scheme*) sleep 1; sync_now ;;
+      esac
+    done ;;
+  *) echo "usage: glass-islands-sync light|dark|toggle|watch"; exit 1 ;;
+esac
