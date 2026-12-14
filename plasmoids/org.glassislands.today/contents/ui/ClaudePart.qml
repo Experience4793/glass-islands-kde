@@ -65,7 +65,7 @@ Part {
         Meter { value: p.five ? p.five.pct / 100 : p.blockFrac }
         RowLayout {
             Layout.fillWidth: true; Layout.topMargin: 4
-            Txt { dim: true; font.pixelSize: 13; Layout.fillWidth: true; text: p.week ? i18n("Weekly") : i18np("Today · %1 session", "Today · %1 sessions", p.today.sessions || 0) }
+            Txt { dim: true; font.pixelSize: 13; Layout.fillWidth: true; text: p.week ? i18n("Weekly · resets in %1", glass.until(p.week.resets, root.now)) : i18np("Today · %1 session", "Today · %1 sessions", p.today.sessions || 0) }
             Txt { font.weight: Font.DemiBold; text: p.week ? p.week.pct + "%" : glass.tokens(p.today.tokens) }
         }
         Meter { visible: !!p.week; value: p.week ? p.week.pct / 100 : 0 }
