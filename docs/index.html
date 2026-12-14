@@ -81,11 +81,12 @@ th{color:var(--ink-2);font-weight:600}
 code{font:13px "Noto Sans Mono",ui-monospace,monospace;background:rgba(255,255,255,.07);padding:1px 6px;border-radius:6px}
 footer{padding:50px 0 70px;color:var(--ink-3);font-size:14px;text-align:center}
 
-.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.js .reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
 @media (max-width:860px){.pick,.cols{grid-template-columns:1fr}.grid{grid-template-columns:1fr}.island a:not(.brand){padding:7px 10px}}
 </style>
+<script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
 
@@ -96,7 +97,7 @@ footer{padding:50px 0 70px;color:var(--ink-3);font-size:14px;text-align:center}
 </div></nav>
 
 <main class="wrap" id="top">
-  <header class="hero reveal">
+  <header class="hero">
     <h1><span>Glass Islands</span><br>for KDE Plasma 6</h1>
     <p>Frosted-glass windows and menus, panels that float as rounded islands, and smooth animations. Choose light, dark, or both switching with your system.</p>
     <div class="chips"><span class="chip">Plasma 6</span><span class="chip">Wayland</span><span class="chip">Kvantum</span><span class="chip">Better Blur</span><span class="chip">Klassy</span><span class="chip">Panel Colorizer</span><span class="chip">Tela Circle icons</span></div>
